@@ -1,0 +1,90 @@
+[
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000001",
+    "position": 1,
+    "filepath": "src/pages/slides/Title.tsx",
+    "title": "Sarlavha",
+    "description": "C++ Kompilyatsiya va Kompilyatorlar — kirish slaydi",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000002",
+    "position": 2,
+    "filepath": "src/pages/slides/Compilation.tsx",
+    "title": "Kompilyatsiya nima?",
+    "description": "Kompilyatsiya tushunchasi va manba kod → mashina kodi",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000003",
+    "position": 3,
+    "filepath": "src/pages/slides/Stages.tsx",
+    "title": "Kompilyatsiya bosqichlari",
+    "description": "Preprotsessor, kompilyatsiya, assembler, bog'lash",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000004",
+    "position": 4,
+    "filepath": "src/pages/slides/HelloWorld.tsx",
+    "title": "Misol: Salom, Dunyo!",
+    "description": "Birinchi C++ dasturi, kod va natija",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000005",
+    "position": 5,
+    "filepath": "src/pages/slides/Preprocessor.tsx",
+    "title": "Preprotsessor misoli",
+    "description": "#include va #define, kod va natija",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000006",
+    "position": 6,
+    "filepath": "src/pages/slides/CompilerVsInterpreter.tsx",
+    "title": "Kompilyator va Interpretator",
+    "description": "Ikki yondashuv taqqoslanishi",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000007",
+    "position": 7,
+    "filepath": "src/pages/slides/CompilerTypes.tsx",
+    "title": "Kompilyator turlari",
+    "description": "AOT, JIT, kross-kompilyator, bir/ko'p o'tishli",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000008",
+    "position": 8,
+    "filepath": "src/pages/slides/PopularCompilers.tsx",
+    "title": "Mashhur C++ kompilyatorlari",
+    "description": "GCC, Clang, MSVC",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000009",
+    "position": 9,
+    "filepath": "src/pages/slides/Factorial.tsx",
+    "title": "Misol: Faktorial",
+    "description": "Rekursiya bilan hisoblash, kod va natija",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000010",
+    "position": 10,
+    "filepath": "src/pages/slides/Optimization.tsx",
+    "title": "Optimizatsiya darajalari",
+    "description": "-O0, -O1, -O2, -O3 bayroqlari",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1f0c2d4-1111-4a01-9c01-000000000011",
+    "position": 11,
+    "filepath": "src/pages/slides/Conclusion.tsx",
+    "title": "Xulosa",
+    "description": "Asosiy fikrlar va yakun",
+    "speakerNotes": ""
+  }
+]
