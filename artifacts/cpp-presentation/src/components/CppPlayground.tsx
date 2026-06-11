@@ -1,25 +1,17 @@
 import { useState, useRef } from "react";
 
-type Mode = "compiler" | "interpreter";
-
 interface Stage {
   key: string;
   label: string;
   desc: string;
 }
 
-const COMPILER_STAGES: Stage[] = [
+const STAGES: Stage[] = [
   { key: "pre", label: "Preprotsessor", desc: "#include va #define qayta ishlanadi" },
   { key: "comp", label: "Kompilyatsiya", desc: "Kod assembler tiliga aylanadi" },
   { key: "asm", label: "Assembler", desc: "Obyekt (.o) fayli yaratiladi" },
   { key: "link", label: "Bog'lash", desc: "Kutubxonalar ulanadi, .exe tayyor" },
   { key: "run", label: "Ishga tushirish", desc: "Mashina kodi protsessorda bajariladi" },
-];
-
-const INTERPRETER_STAGES: Stage[] = [
-  { key: "parse", label: "Tahlil (Parsing)", desc: "Kod tokenlarga ajratiladi" },
-  { key: "bytecode", label: "Oraliq kod", desc: "Bytecode'ga aylantiriladi" },
-  { key: "exec", label: "Qatorma-qator", desc: "Har bir qator darhol bajariladi" },
 ];
 
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -40,15 +32,12 @@ export default function CppPlayground({
   fileName = "dastur.cpp",
 }: Props) {
   const [code, setCode] = useState(initialCode);
-  const [mode, setMode] = useState<Mode>("compiler");
   const [running, setRunning] = useState(false);
   const [activeStage, setActiveStage] = useState(-1);
   const [output, setOutput] = useState("");
   const [isError, setIsError] = useState(false);
   const [done, setDone] = useState(false);
   const runId = useRef(0);
-
-  const stages = mode === "compiler" ? COMPILER_STAGES : INTERPRETER_STAGES;
 
   async function compile(): Promise<{ text: string; error: boolean }> {
     try {
@@ -90,10 +79,10 @@ export default function CppPlayground({
 
     const compilePromise = compile();
 
-    for (let i = 0; i < stages.length; i++) {
+    for (let i = 0; i < STAGES.length; i++) {
       if (runId.current !== myRun) return;
       setActiveStage(i);
-      await delay(mode === "compiler" ? 650 : 520);
+      await delay(650);
     }
 
     const result = await compilePromise;
@@ -117,29 +106,11 @@ export default function CppPlayground({
             {title}
           </h2>
         </div>
-        <div className="flex items-center gap-[0.6vw] bg-panel border border-line rounded-full p-[0.4vw]">
-          <button
-            onClick={() => !running && setMode("compiler")}
-            className={
-              "font-mono text-[1.15vw] px-[1.4vw] py-[0.8vh] rounded-full transition-colors " +
-              (mode === "compiler"
-                ? "bg-primary text-bg font-bold"
-                : "text-muted hover:text-text")
-            }
-          >
-            Kompilyator
-          </button>
-          <button
-            onClick={() => !running && setMode("interpreter")}
-            className={
-              "font-mono text-[1.15vw] px-[1.4vw] py-[0.8vh] rounded-full transition-colors " +
-              (mode === "interpreter"
-                ? "bg-accent text-bg font-bold"
-                : "text-muted hover:text-text")
-            }
-          >
-            Interpretator
-          </button>
+        <div className="flex items-center gap-[0.8vw] bg-panel border border-line rounded-full px-[1.6vw] py-[1vh]">
+          <span className="w-[0.9vw] h-[0.9vw] rounded-full bg-green animate-pulse" />
+          <span className="font-mono text-muted text-[1.1vw]">
+            C++ — kompilyatsiya qilinadigan til
+          </span>
         </div>
       </div>
 
@@ -176,9 +147,7 @@ export default function CppPlayground({
             {running ? "Bajarilmoqda..." : "Kompilyatsiya va Ishga tushirish"}
           </button>
           <span className="font-mono text-muted text-[1vw]">
-            {mode === "compiler"
-              ? "g++ orqali to'liq kompilyatsiya"
-              : "qatorma-qator bajarish (tushuncha)"}
+            g++ orqali to'liq kompilyatsiya
           </span>
         </div>
       </div>
@@ -187,10 +156,10 @@ export default function CppPlayground({
       <div className="absolute top-[22vh] right-[5vw] w-[40vw] h-[66vh] flex flex-col gap-[1.4vh]">
         <div className="rounded-[1vw] border border-line bg-panel p-[1.2vw] shrink-0">
           <div className="font-mono text-muted text-[1vw] tracking-[0.2em] mb-[1vh]">
-            {mode === "compiler" ? "KOMPILYATSIYA QUVURI" : "INTERPRETATSIYA OQIMI"}
+            KOMPILYATSIYA QUVURI
           </div>
           <div className="flex flex-col gap-[0.7vh]">
-            {stages.map((s, i) => {
+            {STAGES.map((s, i) => {
               const state =
                 activeStage > i || (done && activeStage >= i)
                   ? "done"
@@ -251,9 +220,7 @@ export default function CppPlayground({
               {" && "}./dastur
             </div>
             {running && !done && (
-              <div className="text-accent mt-[1vh] animate-pulse">
-                {mode === "compiler" ? "kompilyatsiya..." : "bajarilmoqda..."}
-              </div>
+              <div className="text-accent mt-[1vh] animate-pulse">kompilyatsiya...</div>
             )}
             {done && (
               <pre
