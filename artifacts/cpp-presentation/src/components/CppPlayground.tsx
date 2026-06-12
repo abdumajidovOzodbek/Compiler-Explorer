@@ -1,4 +1,16 @@
 import { useState, useRef } from "react";
+import Editor from "react-simple-code-editor";
+import Prism from "prismjs";
+import "prismjs/components/prism-c";
+import "prismjs/components/prism-cpp";
+
+function highlightCpp(code: string): string {
+  try {
+    return Prism.highlight(code, Prism.languages.cpp, "cpp");
+  } catch {
+    return code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+}
 
 interface Stage {
   key: string;
@@ -127,12 +139,23 @@ export default function CppPlayground({
             tahrirlash mumkin
           </span>
         </div>
-        <textarea
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          spellCheck={false}
-          className="flex-1 w-full bg-transparent text-text font-mono text-[1.15vw] leading-[1.7] p-[1.4vw] resize-none outline-none caret-primary"
-        />
+        <div className="flex-1 overflow-auto">
+          <Editor
+            value={code}
+            onValueChange={setCode}
+            highlight={highlightCpp}
+            padding={20}
+            textareaClassName="caret-primary"
+            className="cpp-editor"
+            style={{
+              fontFamily: "var(--font-mono-family)",
+              fontSize: "1.15vw",
+              lineHeight: 1.7,
+              minHeight: "100%",
+              color: "var(--slide-text)",
+            }}
+          />
+        </div>
         <div className="px-[1.4vw] py-[1.6vh] border-t border-line bg-black/30 flex items-center gap-[1.2vw]">
           <button
             onClick={run}

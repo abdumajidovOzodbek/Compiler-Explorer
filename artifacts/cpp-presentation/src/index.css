@@ -86,3 +86,46 @@ body {
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* C++ syntax highlighting (Prism) themed to the deck palette */
+.cpp-editor textarea {
+  outline: none !important;
+}
+.cpp-editor .token.comment,
+.cpp-editor .token.prolog,
+.cpp-editor .token.doctype,
+.cpp-editor .token.cdata {
+  color: var(--slide-muted);
+  font-style: italic;
+}
+.cpp-editor .token.punctuation {
+  color: var(--slide-text);
+}
+.cpp-editor .token.keyword,
+.cpp-editor .token.boolean {
+  color: var(--slide-red);
+}
+.cpp-editor .token.string,
+.cpp-editor .token.char {
+  color: var(--slide-green);
+}
+.cpp-editor .token.number,
+.cpp-editor .token.constant {
+  color: var(--slide-sky);
+}
+.cpp-editor .token.function {
+  color: var(--slide-primary);
+}
+.cpp-editor .token.class-name {
+  color: var(--slide-sky);
+}
+.cpp-editor .token.macro,
+.cpp-editor .token.directive,
+.cpp-editor .token.directive-hash,
+.cpp-editor .token.macro .token.string {
+  color: var(--slide-orange);
+}
+.cpp-editor .token.operator {
+  color: var(--slide-muted);
+  background: transparent;
+}
