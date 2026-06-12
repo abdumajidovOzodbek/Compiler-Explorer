@@ -115,7 +115,7 @@ export default function CppPlayground({
       </div>
 
       {/* Editor */}
-      <div className="absolute top-[22vh] left-[5vw] w-[45vw] h-[66vh] rounded-[1vw] border border-line bg-panel overflow-hidden flex flex-col">
+      <div className="absolute top-[21vh] left-[5vw] w-[45vw] h-[69vh] rounded-[1vw] border border-line bg-panel overflow-hidden flex flex-col">
         <div className="flex items-center gap-[0.7vw] px-[1.4vw] py-[1.4vh] border-b border-line bg-black/30">
           <span className="w-[0.9vw] h-[0.9vw] rounded-full bg-red" />
           <span className="w-[0.9vw] h-[0.9vw] rounded-full bg-accent" />
@@ -153,12 +153,12 @@ export default function CppPlayground({
       </div>
 
       {/* Pipeline + output */}
-      <div className="absolute top-[22vh] right-[5vw] w-[40vw] h-[66vh] flex flex-col gap-[1.4vh]">
-        <div className="rounded-[1vw] border border-line bg-panel p-[1.2vw] shrink-0">
-          <div className="font-mono text-muted text-[1vw] tracking-[0.2em] mb-[1vh]">
+      <div className="absolute top-[21vh] right-[5vw] w-[40vw] h-[69vh] flex flex-col gap-[1.4vh]">
+        <div className="rounded-[1vw] border border-line bg-panel p-[1vw] shrink-0">
+          <div className="font-mono text-muted text-[0.95vw] tracking-[0.2em] mb-[0.8vh]">
             KOMPILYATSIYA QUVURI
           </div>
-          <div className="flex flex-col gap-[0.7vh]">
+          <div className="flex flex-col gap-[0.5vh]">
             {STAGES.map((s, i) => {
               const state =
                 activeStage > i || (done && activeStage >= i)
@@ -170,7 +170,7 @@ export default function CppPlayground({
                 <div
                   key={s.key}
                   className={
-                    "flex items-center gap-[1vw] rounded-[0.6vw] px-[1.1vw] py-[0.7vh] border transition-all duration-300 " +
+                    "flex items-center gap-[1vw] rounded-[0.6vw] px-[1.1vw] py-[0.45vh] border transition-all duration-300 " +
                     (state === "active"
                       ? "border-primary bg-primary/10 scale-[1.02]"
                       : state === "done"
@@ -180,7 +180,7 @@ export default function CppPlayground({
                 >
                   <span
                     className={
-                      "w-[1.8vw] h-[1.8vw] shrink-0 rounded-full flex items-center justify-center font-mono text-[0.95vw] font-bold transition-colors " +
+                      "w-[1.6vw] h-[1.6vw] shrink-0 rounded-full flex items-center justify-center font-mono text-[0.85vw] font-bold transition-colors " +
                       (state === "active"
                         ? "bg-primary text-bg animate-pulse"
                         : state === "done"
@@ -193,13 +193,13 @@ export default function CppPlayground({
                   <div className="min-w-0">
                     <div
                       className={
-                        "font-mono text-[1.2vw] " +
+                        "font-mono text-[1.05vw] " +
                         (state === "idle" ? "text-muted" : "text-text")
                       }
                     >
                       {s.label}
                     </div>
-                    <div className="font-body text-muted text-[0.95vw] truncate">
+                    <div className="font-body text-muted text-[0.8vw] truncate">
                       {s.desc}
                     </div>
                   </div>
@@ -216,8 +216,7 @@ export default function CppPlayground({
           </div>
           <div className="flex-1 p-[1.4vw] font-mono text-[1.2vw] leading-[1.7] overflow-auto">
             <div className="text-muted">
-              <span className="text-green">~/cpp</span> $ g++ {fileName} -o dastur
-              {" && "}./dastur
+              <span className="text-green">~/cpp</span> $ ./dastur
             </div>
             {running && !done && (
               <div className="text-accent mt-[1vh] animate-pulse">kompilyatsiya...</div>
