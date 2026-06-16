@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "N9euzfvuy5xhLwlmnVTAc"
+uri = "file://.local/outputs/C---Kompilyatsiya-va-Kompilyatorlar.pptx"
+type = "slides"
+title = "C++ Kompilyatsiya va Kompilyatorlar.pptx"
