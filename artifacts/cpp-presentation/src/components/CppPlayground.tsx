@@ -16,14 +16,56 @@ interface Stage {
   key: string;
   label: string;
   desc: string;
+  from: string;
+  to: string;
+  narrate: string;
 }
 
 const STAGES: Stage[] = [
-  { key: "pre", label: "Preprotsessor", desc: "#include va #define qayta ishlanadi" },
-  { key: "comp", label: "Kompilyatsiya", desc: "Kod assembler tiliga aylanadi" },
-  { key: "asm", label: "Assembler", desc: "Obyekt (.o) fayli yaratiladi" },
-  { key: "link", label: "Bog'lash", desc: "Kutubxonalar ulanadi, .exe tayyor" },
-  { key: "run", label: "Ishga tushirish", desc: "Mashina kodi protsessorda bajariladi" },
+  {
+    key: "pre",
+    label: "Preprotsessor",
+    desc: "#include va #define qayta ishlanadi",
+    from: ".cpp",
+    to: "kengaytirilgan kod",
+    narrate:
+      "Preprotsessor #include kutubxonalarini qo'shadi va #define makroslarni almashtiradi.",
+  },
+  {
+    key: "comp",
+    label: "Kompilyatsiya",
+    desc: "Kod assembler tiliga aylanadi",
+    from: "kod",
+    to: ".s (assembler)",
+    narrate:
+      "Kompilyator C++ kodini protsessorga yaqin assembler tiliga aylantiradi.",
+  },
+  {
+    key: "asm",
+    label: "Assembler",
+    desc: "Obyekt (.o) fayli yaratiladi",
+    from: ".s",
+    to: ".o (mashina kodi)",
+    narrate:
+      "Assembler assembler kodini ikkilik mashina kodli obyekt fayliga aylantiradi.",
+  },
+  {
+    key: "link",
+    label: "Bog'lash (Linker)",
+    desc: "Kutubxonalar ulanadi",
+    from: ".o + libstdc++",
+    to: "dastur",
+    narrate:
+      "Bog'lovchi obyekt fayl va kutubxonalarni birlashtirib, bajariladigan fayl yaratadi.",
+  },
+  {
+    key: "run",
+    label: "Ishga tushirish",
+    desc: "Protsessorda bajariladi",
+    from: "dastur",
+    to: "natija",
+    narrate: "Tayyor dastur protsessorda bajariladi va natijani ekranga chiqaradi.",
+  },
 ];
 
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -94,7 +136,7 @@ export default function CppPlayground({
     for (let i = 0; i < STAGES.length; i++) {
       if (runId.current !== myRun) return;
       setActiveStage(i);
-      await delay(650);
+      await delay(820);
     }
 
     const result = await compilePromise;
@@ -104,6 +146,20 @@ export default function CppPlayground({
     setDone(true);
     setRunning(false);
   }
+
+  const fillPct = done
+    ? 100
+    : activeStage < 0
+    ? 0
+    : ((activeStage + 1) / STAGES.length) * 100;
+
+  const narration = done
+    ? isError
+      ? "Kompilyatsiyada xatolik yuz berdi — terminaldagi xabarni o'qing."
+      : "Tayyor! Dastur muvaffaqiyatli kompilyatsiya qilindi va ishga tushdi."
+    : activeStage >= 0
+    ? STAGES[activeStage].narrate
+    : "Tugmani bosing — har bir bosqichni bosqichma-bosqich kuzating.";
 
   return (
     <div className="w-screen h-screen overflow-hidden relative bg-bg font-body">
@@ -178,8 +234,26 @@ export default function CppPlayground({
       {/* Pipeline + output */}
       <div className="absolute top-[21vh] right-[5vw] w-[40vw] h-[69vh] flex flex-col gap-[1.4vh]">
         <div className="rounded-[1vw] border border-line bg-panel p-[1vw] shrink-0">
-          <div className="font-mono text-muted text-[0.95vw] tracking-[0.2em] mb-[0.8vh]">
-            KOMPILYATSIYA QUVURI
+          <div className="flex items-center justify-between mb-[0.8vh]">
+            <div className="font-mono text-muted text-[0.95vw] tracking-[0.2em]">
+              KOMPILYATSIYA QUVURI
+            </div>
+            <div className="font-mono text-[0.9vw] text-muted">
+              {Math.round(fillPct)}%
+            </div>
+          </div>
+          <div className="h-[0.5vh] w-full rounded-full bg-line/60 overflow-hidden mb-[1vh]">
+            <div
+              className={
+                "h-full rounded-full transition-all duration-700 ease-out " +
+                (done && !isError
+                  ? "bg-green"
+                  : isError
+                  ? "bg-red"
+                  : "bg-gradient-to-r from-primary to-accent")
+              }
+              style={{ width: `${fillPct}%` }}
+            />
           </div>
           <div className="flex flex-col gap-[0.5vh]">
             {STAGES.map((s, i) => {
@@ -195,7 +269,7 @@ export default function CppPlayground({
                   className={
                     "flex items-center gap-[1vw] rounded-[0.6vw] px-[1.1vw] py-[0.45vh] border transition-all duration-300 " +
                     (state === "active"
-                      ? "border-primary bg-primary/10 scale-[1.02]"
+                      ? "border-primary bg-primary/10 scale-[1.02] shadow-[0_0_2vw_rgba(91,155,255,0.25)]"
                       : state === "done"
                       ? "border-green/40 bg-green/5"
                       : "border-line bg-black/20")
@@ -213,7 +287,7 @@ export default function CppPlayground({
                   >
                     {state === "done" ? "✓" : i + 1}
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div
                       className={
                         "font-mono text-[1.05vw] " +
@@ -226,9 +300,43 @@ export default function CppPlayground({
                       {s.desc}
                     </div>
                   </div>
+                  <div
+                    className={
+                      "shrink-0 flex items-center gap-[0.5vw] font-mono text-[0.85vw] transition-all duration-500 " +
+                      (state === "idle"
+                        ? "opacity-0 translate-x-[1vw]"
+                        : "opacity-100 translate-x-0")
+                    }
+                  >
+                    <span className="text-muted">{s.from}</span>
+                    <span
+                      className={state === "done" ? "text-green" : "text-accent"}
+                    >
+                      →
+                    </span>
+                    <span
+                      className={state === "done" ? "text-green" : "text-sky"}
+                    >
+                      {s.to}
+                    </span>
+                  </div>
                 </div>
               );
             })}
+          </div>
+          <div className="mt-[1vh] rounded-[0.6vw] border border-line bg-black/30 px-[1.1vw] py-[0.9vh] min-h-[5vh] flex items-center">
+            <span
+              className={
+                "font-body text-[0.95vw] leading-snug " +
+                (done && isError
+                  ? "text-red"
+                  : activeStage >= 0 || done
+                  ? "text-text"
+                  : "text-muted")
+              }
+            >
+              {narration}
+            </span>
           </div>
         </div>
 
